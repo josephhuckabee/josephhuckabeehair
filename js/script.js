@@ -1,319 +1,183 @@
-// Carousel scroll with reduced motion, responsive images, and visibility handling.
-const carousel = document.getElementById('carousel');
-const carouselContainer = document.querySelector('.carousel-container');
-
-if (carousel) {
-  const slides = [
-    { file: 'sam.jpeg', width: 1206, height: 1504, alt: 'Editorial hair color on Sam' },
-    { file: 'sage1.jpeg', width: 1170, height: 1458, alt: 'Editorial hair color on Sage' },
-    { file: 'angel2.webp', width: 1570, height: 2048, alt: 'Editorial hair color on Angel' },
-    { file: 'taylore_bed.jpeg', width: 1206, height: 1501, alt: 'Editorial hair color on Taylore' },
-    { file: 'quinuse.jpg', width: 1189, height: 1480, alt: 'Editorial hair color on Quin' },
-    { file: 'jade.jpeg', width: 1206, height: 1372, alt: 'Editorial hair color on Jade' },
-    { file: 'lean_style.png', width: 1256, height: 1756, alt: 'Editorial hair color on Lean' },
-    { file: 'morg_sit.png', width: 1226, height: 1828, alt: 'Editorial hair color on Morgan' },
-    { file: 'julian.jpeg', width: 1170, height: 1467, alt: 'Editorial hair color on Julian' },
-    { file: 'lucy.jpeg', width: 1170, height: 1445, alt: 'Editorial hair color on Lucy' },
-    { file: 'hugs.jpeg', width: 1206, height: 1482, alt: 'Editorial hair color on Hugs' },
-    { file: 'xiana.jpg', width: 800, height: 1101, alt: 'Editorial hair color on Xiana' },
-    { file: 'em_hands.png', width: 1280, height: 1702, alt: 'Editorial hair color on Em' },
-    { file: 'kyblonde.jpeg', width: 1206, height: 1213, alt: 'Editorial hair color on Ky' },
-    { file: 'nour.jpeg', width: 1206, height: 1493, alt: 'Editorial hair color on Nour' },
-    { file: 'quinn.jpeg', width: 1206, height: 1262, alt: 'Editorial hair color on Quinn' },
-    { file: 'jazelle.JPG', width: 960, height: 1281, alt: 'Editorial hair color on Jazelle' },
-    { file: 'mckenna.png', width: 1562, height: 1994, alt: 'Editorial hair color on Mckenna' }
-  ];
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let position = 0;
-  let loopWidth = 0;
-  let rafId = null;
-  let isPaused = false;
-  const scrollSpeed = window.matchMedia('(max-width: 599px)').matches ? 0.45 : 0.7;
-
-  const createImage = (slide, index, isClone = false) => {
-    const img = document.createElement('img');
-    const imageName = slide.file.replace(/\.[^.]+$/, '');
-
-    img.src = `images/optimized/${imageName}-960.jpg`;
-    img.srcset = [
-      `images/optimized/${imageName}-480.jpg 480w`,
-      `images/optimized/${imageName}-960.jpg 960w`,
-      `images/optimized/${imageName}-1440.jpg 1440w`
-    ].join(', ');
-    img.sizes = '(max-width: 699px) 100vw, (max-width: 1199px) 42vw, 34vw';
-    img.alt = isClone ? '' : slide.alt;
-    img.width = slide.width;
-    img.height = slide.height;
-    img.loading = index < 2 && !isClone ? 'eager' : 'lazy';
-    img.decoding = 'async';
-    if (index < 2 && !isClone) {
-      img.fetchPriority = 'high';
-    }
-    if (isClone) {
-      img.setAttribute('aria-hidden', 'true');
-    }
-    return img;
-  };
-
-  const shuffled = slides;
-
-  if (carouselContainer && !prefersReducedMotion) {
-    const pauseButton = document.createElement('button');
-    pauseButton.className = 'carousel-pause';
-    pauseButton.type = 'button';
-    pauseButton.setAttribute('aria-label', 'Pause carousel');
-    pauseButton.setAttribute('aria-pressed', 'false');
-    pauseButton.innerHTML = '<span class="visually-hidden">Pause carousel</span><span class="pause-icon" aria-hidden="true"></span>';
-
-    pauseButton.addEventListener('click', () => {
-      isPaused = !isPaused;
-      pauseButton.classList.toggle('is-paused', isPaused);
-      pauseButton.setAttribute('aria-label', isPaused ? 'Resume carousel' : 'Pause carousel');
-      pauseButton.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
-      pauseButton.querySelector('.visually-hidden').textContent = isPaused ? 'Resume carousel' : 'Pause carousel';
-
-      if (isPaused) {
-        stop();
-      } else {
-        start();
-      }
-    });
-
-    carouselContainer.appendChild(pauseButton);
-  }
-
-  shuffled.forEach((slide, index) => {
-    carousel.appendChild(createImage(slide, index));
-  });
-
-  shuffled.forEach((slide, index) => {
-    carousel.appendChild(createImage(slide, index, true));
-  });
-
-  const updateLoopWidth = () => {
-    loopWidth = carousel.scrollWidth / 2;
-  };
-
-  const tick = () => {
-    if (!loopWidth) {
-      updateLoopWidth();
-    }
-
-    position -= scrollSpeed;
-    if (Math.abs(position) >= loopWidth && loopWidth > 0) {
-      position = 0;
-    }
-    carousel.style.transform = `translateX(${position}px)`;
-    rafId = requestAnimationFrame(tick);
-  };
-
-  const start = () => {
-    if (!prefersReducedMotion && !isPaused && rafId === null) {
-      rafId = requestAnimationFrame(tick);
-    }
-  };
-
-  const stop = () => {
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-  };
-
-  const handleResize = () => {
-    updateLoopWidth();
-    position = Math.min(0, position);
-  };
-
-  window.addEventListener('resize', handleResize);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stop();
-    } else {
-      start();
-    }
-  });
-
-  updateLoopWidth();
-  start();
-}
-
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
-const siteName = document.querySelector('.site-header h1');
+const mobile = window.matchMedia('(max-width: 699px)');
 
-if (siteName) {
-  siteName.style.animationDelay = `${Math.random() * -50}s`;
+function setMenu(open) {
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.textContent = open ? 'Close' : 'Menu';
 }
 
-if (navToggle && navLinks) {
-  const mobileQuery = window.matchMedia('(max-width: 599px)');
+function adaptMenu() {
+  navToggle.hidden = !mobile.matches;
+  setMenu(false);
+}
 
-  const closeMenu = () => {
-    navLinks.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-  };
+adaptMenu();
+mobile.addEventListener('change', adaptMenu);
+navToggle.addEventListener('click', () => setMenu(navToggle.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    navToggle.focus();
+  }
+});
+function dismissMenu(event) {
+  if (navToggle.getAttribute('aria-expanded') === 'true'
+      && !navLinks.contains(event.target) && !navToggle.contains(event.target)) {
+    setMenu(false);
+  }
+}
+document.addEventListener('click', dismissMenu);
+document.addEventListener('focusin', dismissMenu);
 
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('is-open');
-    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+function bindSteps(container, step) {
+  container.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => step(Number(button.dataset.step)));
   });
-
-  document.addEventListener('click', (event) => {
-    if (!navLinks.contains(event.target) && !navToggle.contains(event.target)) {
-      closeMenu();
-    }
+  container.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
   });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closeMenu();
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (!mobileQuery.matches) {
-      closeMenu();
-    }
+  let start;
+  container.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  container.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 2) step(dx < 0 ? 1 : -1);
+    start = null;
   });
 }
 
-const gallery = document.getElementById('photo-gallery-grid');
+const feature = document.querySelector('.feature');
+if (feature) {
+  const spread = feature.querySelector('.spread');
+  const pairs = [Array.from(spread.children), ...Array.from(feature.querySelectorAll('template'),
+    template => Array.from(template.content.children))];
+  let index = 0;
+  feature.querySelector('.controls').hidden = false;
+  bindSteps(feature, direction => {
+    const focused = pairs[index].indexOf(document.activeElement);
+    index = (index + direction + pairs.length) % pairs.length;
+    spread.replaceChildren(...pairs[index]);
+    feature.querySelector('.counter span').textContent = String(index + 1).padStart(2, '0');
+    if (focused !== -1) pairs[index][focused].focus();
+  });
+}
 
-if (gallery) {
-  const galleryImages = Array.from(gallery.querySelectorAll('img'));
-  const lightbox = document.createElement('div');
-  const lightboxFigure = document.createElement('figure');
-  const lightboxImage = document.createElement('img');
-  const lightboxCaption = document.createElement('figcaption');
-  const closeButton = document.createElement('button');
-  let activeTrigger = null;
+// Links still open full photographs when the dialog API is unavailable.
+const viewer = document.querySelector('dialog');
+if (viewer?.showModal) {
+  const links = Array.from(document.querySelectorAll('#photo-gallery-grid a'));
+  const photo = viewer.querySelector('img');
+  const caption = viewer.querySelector('figcaption');
+  let index;
+  function showPhoto(next) {
+    index = (next + links.length) % links.length;
+    const link = links[index];
+    photo.src = link.href;
+    photo.alt = link.querySelector('img').alt;
+    photo.draggable = false;
+    caption.textContent = link.nextElementSibling.textContent;
+  }
 
-  lightbox.className = 'lightbox';
-  lightbox.setAttribute('role', 'dialog');
-  lightbox.setAttribute('aria-modal', 'true');
-  lightbox.setAttribute('aria-labelledby', 'lightbox-caption');
-
-  lightboxFigure.className = 'lightbox-figure';
-  lightboxImage.className = 'lightbox-image';
-  lightboxImage.decoding = 'async';
-  lightboxCaption.className = 'lightbox-caption';
-  lightboxCaption.id = 'lightbox-caption';
-  closeButton.className = 'lightbox-close';
-  closeButton.type = 'button';
-  closeButton.setAttribute('aria-label', 'Close image view');
-  closeButton.textContent = '×';
-
-  lightboxFigure.append(lightboxImage, lightboxCaption);
-  lightbox.append(lightboxFigure, closeButton);
-  document.body.appendChild(lightbox);
-
-  const getLargeImage = (img) => {
-    const src = img.currentSrc || img.src;
-    return src.replace('-480.jpg', '-1440.jpg').replace('-960.jpg', '-1440.jpg');
-  };
-
-  const getPortfolioName = (img) => img.alt.replace(/^Editorial hair color on\s+/i, '').trim();
-
-  const openLightbox = (img) => {
-    activeTrigger = img;
-    const portfolioName = getPortfolioName(img);
-    lightboxImage.src = getLargeImage(img);
-    lightboxImage.alt = img.alt;
-    lightboxCaption.textContent = portfolioName;
-    lightbox.classList.add('is-open');
-    document.body.classList.add('lightbox-open');
-    closeButton.focus();
-  };
-
-  const closeLightbox = () => {
-    lightbox.classList.remove('is-open');
-    document.body.classList.remove('lightbox-open');
-    lightboxImage.removeAttribute('src');
-    if (activeTrigger) {
-      activeTrigger.focus();
-    }
-    activeTrigger = null;
-  };
-
-  galleryImages.forEach((img) => {
-    img.tabIndex = 0;
-    img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', `Open large view: ${getPortfolioName(img)}`);
-    img.setAttribute('title', 'Open large view');
-
-    img.addEventListener('click', () => openLightbox(img));
-    img.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openLightbox(img);
-      }
+  links.forEach((link, position) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showPhoto(position);
+      viewer.showModal();
     });
   });
-
-  closeButton.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', () => {
-    if (lightbox.classList.contains('is-open')) {
-      closeLightbox();
-    }
+  bindSteps(viewer, direction => showPhoto(index + direction));
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer || event.target === photo) viewer.close();
   });
+  viewer.addEventListener('close', () => photo.removeAttribute('src'));
+}
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
-      closeLightbox();
+// Static previews and GitHub Pages do not process Netlify forms or functions.
+const staticHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  || location.hostname.endsWith('.github.io') || location.protocol === 'file:';
+const form = document.querySelector('#signup form');
+if (form) {
+  const button = form.querySelector('button');
+  const status = form.querySelector('[role="status"]');
+  const emailLink = document.querySelector('#signup .note a');
+  if (staticHost) {
+    button.firstChild.textContent = 'Prepare signup email';
+    const instructions = 'Send the email from your mail app to complete your request.';
+    status.textContent = instructions;
+    form.addEventListener('input', () => {
+      if (status.querySelector('a')) status.textContent = instructions;
+    });
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    if (fields.get('bot-field')) return;
+    if (staticHost) {
+      const draft = new URL(emailLink.href);
+      draft.searchParams.set('body', [
+        'Please subscribe me to Hair Notes.',
+        fields.get('name'), fields.get('email'), fields.get('message')
+      ].join('\n'));
+      status.textContent = 'Your request has not been sent yet. ';
+      const send = document.createElement('a');
+      send.textContent = 'Open your email draft and send it';
+      send.href = draft.href.replaceAll('+', '%20');
+      status.append(send, ' or email ' + draft.pathname + ' directly.');
+      send.focus();
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = 'Sending your request…';
+    try {
+      const result = await fetch(form.action, {
+        method: 'POST',
+        body: new URLSearchParams(fields),
+        signal: AbortSignal.timeout(15000)
+      });
+      if (!result.ok) throw new Error('Signup unavailable');
+      location.assign(form.action);
+    } catch {
+      status.textContent = 'We couldn’t confirm your request. Please try again or use the email link below.';
+      button.disabled = false;
     }
   });
 }
 
 const instagramFeed = document.querySelector('[data-instagram-feed]');
-
-if (instagramFeed) {
-  const fallbackItems = instagramFeed.innerHTML;
-
-  const truncate = (text, maxLength = 120) => {
-    if (!text) {
-      return 'Joseph Huckabee editorial hair color on Instagram';
-    }
-    return text.length > maxLength ? `${text.slice(0, maxLength - 1).trim()}...` : text;
-  };
-
-  const renderInstagramItems = (items) => {
-    if (!Array.isArray(items) || items.length === 0) {
-      instagramFeed.innerHTML = fallbackItems;
-      return;
-    }
-
-    const sortedItems = [...items]
-      .filter((item) => item.permalink && (item.media_url || item.thumbnail_url))
-      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-      .slice(0, 6);
-
-    if (sortedItems.length === 0) {
-      instagramFeed.innerHTML = fallbackItems;
-      return;
-    }
-
-    instagramFeed.innerHTML = sortedItems.map((item) => {
-      const imageUrl = item.thumbnail_url || item.media_url;
-      const alt = truncate(item.caption);
-      return `
-        <a href="${item.permalink}" target="_blank" rel="noopener noreferrer" aria-label="View this Instagram post">
-          <img src="${imageUrl}" alt="${alt.replace(/"/g, '&quot;')}" width="480" height="480" loading="lazy" decoding="async">
-        </a>
-      `;
-    }).join('');
-  };
-
+if (instagramFeed && !staticHost) {
+  // Keep the curated photographs in place when the optional feed is unavailable.
   fetch('/.netlify/functions/instagram-feed', { headers: { Accept: 'application/json' } })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error('Instagram feed unavailable');
-      }
-      return response.json();
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      if (!Array.isArray(data?.items)) return;
+      const posts = data.items.filter(item =>
+        /^https:\/\/(www\.)?instagram\.com\//i.test(item.permalink)
+        && /^https:\/\//i.test(item.thumbnail_url || item.media_url)
+      ).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 6);
+      if (!posts.length) return;
+      instagramFeed.replaceChildren(...posts.map((item, i) => {
+        const link = document.createElement('a');
+        link.href = item.permalink;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const image = new Image(480, 480);
+        image.alt = item.caption?.slice(0, 120) || 'Instagram post ' + (i + 1);
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.draggable = false;
+        image.src = item.thumbnail_url || item.media_url;
+        link.append(image);
+        return link;
+      }));
     })
-    .then((data) => renderInstagramItems(data.items))
-    .catch(() => {
-      instagramFeed.innerHTML = fallbackItems;
-    });
+    .catch(() => { /* The static links already work without the feed. */ });
 }
