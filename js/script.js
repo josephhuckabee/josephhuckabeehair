@@ -109,7 +109,7 @@ if (form) {
   const status = form.querySelector('[role="status"]');
   const emailLink = document.querySelector('#signup .note a');
   if (staticHost) {
-    button.firstChild.textContent = 'Prepare signup email';
+    button.textContent = 'Prepare signup email';
     const instructions = 'Send the email from your mail app to complete your request.';
     status.textContent = instructions;
     form.addEventListener('input', () => {
@@ -130,7 +130,7 @@ if (form) {
       const send = document.createElement('a');
       send.textContent = 'Open your email draft and send it';
       send.href = draft.href.replaceAll('+', '%20');
-      status.append(send, ' or email ' + draft.pathname + ' directly.');
+      status.append(send, '.');
       send.focus();
       return;
     }
