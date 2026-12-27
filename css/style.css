@@ -214,7 +214,6 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
   .booking > span:first-child { display: inline; }
   .mark { font-size: min(2.5rem, 13vw); }
   .hero { grid-template-columns: minmax(0, 1fr); padding-block: 1.45rem 2.65rem; gap: 1.125rem; }
-  .feature { grid-row: 1; }
   .arrows { bottom: -9px; }
   .arrows .arrow { width: 22px; }
   .hero h1 { font-size: min(21vw, 7rem); margin-block: .25em .3em; }
@@ -240,7 +239,7 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
 
 /* Portfolio */
 .page-title { margin-bottom: calc(.65 * var(--space)); }
-.end-links, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
+.end-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
 #photo-gallery-grid {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -286,16 +285,16 @@ dialog button:hover { text-decoration: underline; text-underline-offset: .22em; 
 .profile figure { width: min(86%, 425px); justify-self: center; }
 .profile h1, #qr_code h1 { font-size: clamp(3rem, 5.4vw, 6.4rem); }
 .profile-copy, .services-intro > div, .inquiries > section { max-width: 37rem; }
-.profile-copy > * + *, .reading > * + *, .reading aside > * + * { margin-top: 1.2rem; }
-.profile-copy p:not(.lede, .label), .services-intro p:not(.lede), .service p, .inquiries p:not(.label, .address), .reading p:not(.label) { color: var(--muted); }
+.profile-copy > * + *, .reading > * + * { margin-top: 1.2rem; }
+.profile-copy p:not(.lede, .label), .services-intro p:not(.lede), .service p, .inquiries p, .reading p:not(.label) { color: var(--muted); }
 .lede { font: clamp(1.75rem, 2.25vw, 2.75rem)/1.16 var(--display); letter-spacing: -.015em; }
 @media (min-width: 700px) {
-  .profile-copy, .services-intro > :last-child, #signup { padding-left: 3vw; }
+  .profile-copy, .services-intro > :last-child, #question { padding-left: 3vw; }
 }
 @media (min-width: 1000px) {
   .grid > * { grid-column: span 2; }
-  .profile-copy, .services-intro > :last-child, #signup { padding-left: 0; }
-  #signup { justify-self: end; width: 88%; }
+  .profile-copy, .services-intro > :last-child, #question { padding-left: 0; }
+  #question { justify-self: end; width: 88%; }
 }
 @media (min-width: 1440px) { .grid > * { grid-column: span 3; } }
 @media (max-width: 699px) {
@@ -329,36 +328,32 @@ dialog button:hover { text-decoration: underline; text-underline-offset: .22em; 
   .service p.time { grid-area: 2 / 1; text-align: left; }
 }
 
-/* Inquiries, mailing list and archive */
+/* Contact and quick links */
 .inquiries { max-width: 1340px; margin-inline: auto; }
-.inquiries .address { font-size: clamp(1.05rem, 1.6vw, 1.625rem); margin-top: 1.3rem; overflow-wrap: anywhere; }
 .inquiries h2 { font-size: clamp(2.1rem, 3vw, 3.5rem); margin-bottom: .9rem; }
-#appointments h2 { margin-top: 2.6rem; }
-.actions { margin-top: .85rem; gap: .35rem 1.7rem; }
-#signup { scroll-margin-top: 2rem; }
+.contact-options h2 { margin-top: 2rem; }
+.contact-options .line { margin-top: .75rem; }
+#question { scroll-margin-top: 2rem; }
+#question .note { margin-top: .75rem; font-size: .9rem; }
 form { margin-top: 1.7rem; }
 label { display: block; margin-top: 1.25rem; font-size: .9375rem; }
 input, textarea { width: 100%; min-height: 44px; border-bottom: 1px solid var(--field-border); resize: vertical; }
 form button { margin: 1.25rem 0 .9rem; }
 form button:disabled { color: var(--muted); cursor: wait; }
 form p:not(:empty) { margin-bottom: .8rem; }
-.note { font-size: .9rem; }
 .instagram-feed { margin-top: var(--space); border-top: 1px solid var(--rule); padding-top: 1.5rem; }
 .instagram-feed h2 { font: 1rem/1.3 var(--sans); letter-spacing: 0; margin-bottom: 1.25rem; }
 .instagram-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gap); }
 .instagram-grid img { aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; }
+#qr_code { max-width: 37rem; margin-inline: auto; }
 #qr_code .label { margin-block: 1rem 2rem; }
 #qr_code .line { display: flex; justify-content: space-between; padding-block: .85rem; }
 #qr_code .line::after { bottom: 0; background: var(--rule); }
 @media (max-width: 899px) { .instagram-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 699px) { #signup { border-top: 1px solid var(--rule); padding-top: 2rem; } }
+@media (max-width: 699px) { #question { border-top: 1px solid var(--rule); padding-top: 2rem; } }
 .reading { max-width: 42rem; margin-inline: auto; overflow-wrap: anywhere; }
 .reading h1 { font-size: clamp(3.4rem, 7.5vw, 6rem); }
 .reading h2 { margin-top: 2.2rem; font-size: clamp(2rem, 3vw, 3rem); scroll-margin-top: 2rem; }
-.reading ul { padding-left: 1.25rem; }
-.reading li + li { margin-top: .5rem; }
-.reading aside { border-top: 1px solid var(--rule); margin-top: 2.5rem; padding-top: 2rem; }
-.reading aside h2:first-child { margin-top: 0; }
 
 /* Allow the masthead to wrap when a reader enlarges text. */
 @media (max-width: 699px) {

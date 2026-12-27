@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' https://*.cdninstagram.com https://*.fbcdn.net; connect-src 'self' https://formsubmit.co; form-action https://formsubmit.co">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact &amp; Appointment Requests | Joseph Huckabee, NYC</title>
-  <meta name="description" content="Request a color appointment or consultation in New York City, inquire about an editorial shoot or collaboration, or sign up for Hair Notes.">
+  <meta name="description" content="Ask Joseph Huckabee a question, book a hair color appointment in New York City or email about press, editorial work and collaborations.">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15191f">
   <meta name="theme-color" content="#f9f8f5">
   <link rel="canonical" href="https://josephhuckabee.com/contact.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact &amp; Appointment Requests | Joseph Huckabee, NYC">
-  <meta property="og:description" content="Request a color appointment or consultation in New York City, inquire about an editorial shoot or collaboration, or sign up for Hair Notes.">
+  <meta property="og:description" content="Ask Joseph Huckabee a question, book a hair color appointment in New York City or email about press, editorial work and collaborations.">
   <meta property="og:url" content="https://josephhuckabee.com/contact.html">
   <meta property="og:image" content="https://josephhuckabee.com/images/optimized/quinuse-1440.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -39,39 +40,31 @@
 
   <main id="main" class="wrap " tabindex="-1">
     <div class="grid inquiries">
-      <section id="appointments">
+      <section class="contact-options">
         <h1>Contact</h1>
-        <p class="address"><a href="mailto:josephhuckabeehair@gmail.com">Email me</a></p>
-        <h2>New York appointments</h2>
-        <p>Email your current color, the change you’re considering and a few dates that work for you. For a major change, start with a consultation.</p>
-        <div class="actions">
-          <a class="line" href="mailto:josephhuckabeehair@gmail.com?subject=New%20York%20City%20color%20appointment">Request an appointment</a>
-          <a class="line" href="mailto:josephhuckabeehair@gmail.com?subject=Color%20consultation">Consultations</a>
-        </div>
-        <h2>Editorial &amp; collaborations</h2>
-        <p>For shoots and other creative projects, include the brief, dates and location if known.</p>
-        <div class="actions">
-          <a class="line" href="mailto:josephhuckabeehair@gmail.com?subject=Editorial%20or%20collaboration%20inquiry">Project inquiries</a>
-          <a class="line" href="mailto:josephhuckabeehair@gmail.com">General inquiries</a>
-        </div>
+        <h2>Appointments</h2>
+        <p>Include your current color, what you have in mind and a few dates that work for you in New York City.</p>
+        <a class="line" href="mailto:josephhuckabeehair@gmail.com?subject=New%20York%20City%20color%20appointment">Book an appointment</a>
+        <h2>Press, editorial &amp; collaborations</h2>
+        <p>Share a brief description of your project, any key dates and the location.</p>
+        <a class="line" href="mailto:josephhuckabeehair@gmail.com?subject=Press%2C%20editorial%20or%20collaboration%20inquiry">Email about a project</a>
       </section>
-    <section id="signup">
-      <h2>Hair Notes</h2>
-      <p>Occasional emails about color care, products and appointment updates. <a href="newsletter.html">Read a sample</a>.</p>
-      <form name="color-notes-contact" method="post" action="success.html" accept-charset="UTF-8" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="color-notes-contact">
-        <div hidden><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
-        <label for="contact-name">Full name</label>
-        <input id="contact-name" name="name" autocomplete="name" required pattern=".*\S.*" title="Enter your name.">
-        <label for="contact-email">Email address</label>
-        <input id="contact-email" type="email" name="email" autocomplete="email" required>
-        <label for="contact-message">Message (optional)</label>
-        <textarea id="contact-message" name="message" rows="2"></textarea>
-        <button type="submit" class="line">Sign up</button>
-        <p role="status"></p>
-      </form>
-      <p class="note"><a href="mailto:josephhuckabeehair@gmail.com?subject=Subscribe%20to%20Hair%20Notes">Sign up by email</a> or <a href="unsubscribe.html">unsubscribe</a>.</p>
-    </section>
+      <section id="question">
+        <h2>Ask a question</h2>
+        <form name="contact" action="https://formsubmit.co/josephhuckabeehair@gmail.com" method="post" data-email-form>
+          <input type="hidden" name="_subject" value="Question from the hair portfolio">
+          <div hidden><label>Leave blank <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+          <label for="contact-name">Full name</label>
+          <input id="contact-name" name="name" autocomplete="name" maxlength="100" required pattern=".*\S.*" title="Enter your name.">
+          <label for="contact-email">Email address</label>
+          <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required pattern=".+@.+[.].+" title="Enter an email address such as name@example.com.">
+          <label for="contact-message">Your question</label>
+          <textarea id="contact-message" name="message" maxlength="3000" rows="4" required></textarea>
+          <p class="note">Sent via FormSubmit. Please leave out sensitive details. <a href="information.html#privacy">Privacy</a></p>
+          <button type="submit" class="line">Send question</button>
+          <p role="status" aria-atomic="true"></p>
+        </form>
+      </section>
     </div>
     <section class="instagram-feed" aria-labelledby="instagram-feed-title">
       <h2 id="instagram-feed-title"><a class="line" href="https://www.instagram.com/josephhuckabee/">Instagram @josephhuckabee</a></h2>
