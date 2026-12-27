@@ -102,50 +102,85 @@ if (form) {
   const button = form.querySelector('button');
   const status = form.querySelector('[role="status"]');
   const message = form.elements.namedItem('message');
+  const title = document.querySelector('#question-title');
+  const confirmation = document.querySelector('#question-sent');
+  const fields = form.querySelectorAll('input:not([type="hidden"]), textarea');
+
+  function showError(text) {
+    status.className = 'send-error';
+    status.textContent = text;
+    button.textContent = 'Try again';
+    status.focus();
+  }
+
+  confirmation.querySelector('button').addEventListener('click', () => {
+    confirmation.hidden = true;
+    form.hidden = title.hidden = false;
+    form.elements.namedItem('name').focus();
+  });
 
   form.addEventListener('input', () => {
     message.setCustomValidity('');
-    if (!button.disabled) status.textContent = '';
+    if (!button.disabled) {
+      status.textContent = '';
+      button.textContent = 'Send question';
+    }
   });
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (button.disabled) return;
+    if (button.disabled || form.hidden) return;
     if (!message.value.trim()) {
       message.setCustomValidity('Enter your question.');
       message.reportValidity();
       return;
     }
 
-    const fields = new FormData(form);
-    if (fields.get('_honey')) {
-      status.textContent = 'Please reload the page and try again.';
+    const data = new FormData(form);
+    if (data.get('_honey')) {
+      showError('Please reload the page and try again.');
+      return;
+    }
+    if (!navigator.onLine) {
+      showError('You’re offline. Your question is still here. Reconnect and try again.');
       return;
     }
     const endpoint = new URL(form.action);
     endpoint.pathname = '/ajax' + endpoint.pathname;
     button.disabled = true;
-    status.textContent = 'Sending…';
+    fields.forEach(field => { field.readOnly = true; });
+    status.className = 'visually-hidden';
+    status.textContent = button.textContent = 'Sending…';
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: fields,
+        body: data,
         credentials: 'omit',
         redirect: 'error',
         signal: AbortSignal.timeout(20000)
       });
+      if (response.status === 429) {
+        showError('Too many requests. Please wait a few minutes and try again.');
+        return;
+      }
       if (!response.ok) throw new Error('Request failed');
       // FormSubmit can return HTTP 200 and the string "false" before activation.
       const result = await response.json();
-      if (result.success !== true && result.success !== 'true') throw new Error('Request declined');
-      if (Array.from(fields).every(([key, value]) => value === form.elements.namedItem(key).value)) {
-        form.reset();
+      if (result.success !== true && result.success !== 'true') {
+        showError('Your question wasn’t sent. Please try again later.');
+        return;
       }
-      status.textContent = 'Thank you. Your question was sent.';
+      form.reset();
+      status.textContent = '';
+      button.textContent = 'Send question';
+      form.hidden = title.hidden = true;
+      confirmation.hidden = false;
+      confirmation.querySelector('h2').focus();
     } catch {
-      status.textContent = 'We couldn’t confirm delivery. Your question is still here. Please try again later.';
+      showError('We couldn’t confirm delivery. Your question is still here. Please try again later.');
     } finally {
+      fields.forEach(field => { field.readOnly = false; });
       button.disabled = false;
     }
   });

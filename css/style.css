@@ -335,6 +335,11 @@ dialog button:hover { text-decoration: underline; text-underline-offset: .22em; 
 .contact-options .line { margin-top: .75rem; }
 #question { scroll-margin-top: 2rem; }
 #question .note { margin-top: .75rem; font-size: .9rem; }
+#question .send-error { margin: 1.25rem 0 0; padding-left: 1rem; border-left: 2px solid var(--focus); color: var(--ink); }
+#question-sent { border-block: 1px solid var(--rule); padding-block: 2rem; }
+#question-sent h2 { margin-top: 1.5rem; }
+#question-sent .line { margin-top: 1rem; }
+#question :is(h2, [role="status"]):focus { outline: none; }
 form { margin-top: 1.7rem; }
 label { display: block; margin-top: 1.25rem; font-size: .9375rem; }
 input, textarea { width: 100%; min-height: 44px; border-bottom: 1px solid var(--field-border); resize: vertical; }
@@ -354,6 +359,18 @@ form p:not(:empty) { margin-bottom: .8rem; }
 .reading { max-width: 42rem; margin-inline: auto; overflow-wrap: anywhere; }
 .reading h1 { font-size: clamp(3.4rem, 7.5vw, 6rem); }
 .reading h2 { margin-top: 2.2rem; font-size: clamp(2rem, 3vw, 3rem); scroll-margin-top: 2rem; }
+
+/* Missing pages */
+.missing main { display: grid; align-items: center; align-content: center; gap: var(--space); max-width: 80rem; }
+.missing h1 { margin-block: .25em; }
+.missing .actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.25rem; }
+.missing main img { aspect-ratio: 4/5; object-fit: cover; object-position: center 30%; }
+@media (min-width: 700px) {
+  .missing main { grid-template-columns: 1.5fr 1fr; }
+}
+@media (max-width: 699px) {
+  .missing main img { width: 75%; justify-self: end; }
+}
 
 /* Allow the masthead to wrap when a reader enlarges text. */
 @media (max-width: 699px) {
