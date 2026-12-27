@@ -258,10 +258,8 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
 }
 
 /* Portfolio */
-.page-title, .end-links, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
-.page-title, .end-links { justify-content: space-between; }
-.page-title { margin-bottom: calc(.65 * var(--space)); align-items: baseline; }
-.page-title p { color: var(--muted); }
+.page-title { margin-bottom: calc(.65 * var(--space)); }
+.end-links, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
 #photo-gallery-grid {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -273,11 +271,10 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
 #photo-gallery-grid img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
 #photo-gallery-grid #violet_aura img { object-position: top; }
 #photo-gallery-grid #xiana img { object-position: top; object-view-box: inset(0 0 18%); }
-#photo-gallery-grid figcaption { padding-top: .65rem; font-size: clamp(.875rem, 1.05vw, 1.125rem); line-height: 1.35; color: var(--muted); }
-.end-links { border-top: 1px solid var(--rule); margin-top: var(--space); padding-top: 1.5rem; }
-@media (min-width: 1000px) {
-  #photo-gallery-grid { --cols: 5; }
-}
+.end-links { justify-content: space-between; border-top: 1px solid var(--rule); margin-top: var(--space); padding-top: 1.5rem; }
+@media (min-width: 700px) { #photo-gallery-grid { --cols: 3; } }
+@media (min-width: 1000px) { #photo-gallery-grid { --cols: 4; } }
+@media (min-width: 1440px) { #photo-gallery-grid { --cols: 5; } }
 html:has(dialog[open]) { overflow: hidden; }
 dialog {
   --focus: white;
@@ -298,9 +295,8 @@ dialog[open] {
 }
 dialog .close { justify-self: end; }
 dialog .close span { font-size: 1.4em; vertical-align: middle; margin-left: .3rem; }
-dialog figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+dialog figure { min-height: 0; }
 dialog img { height: 100%; object-fit: contain; }
-dialog figcaption { margin-top: .6rem; text-align: center; }
 .viewer-controls { display: flex; justify-content: center; gap: 2rem; }
 dialog button:hover { text-decoration: underline; text-underline-offset: .22em; }
 

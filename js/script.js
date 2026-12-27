@@ -72,7 +72,6 @@ const viewer = document.querySelector('dialog');
 if (viewer?.showModal) {
   const links = Array.from(document.querySelectorAll('#photo-gallery-grid a'));
   const photo = viewer.querySelector('img');
-  const caption = viewer.querySelector('figcaption');
   let index;
   function showPhoto(next) {
     index = (next + links.length) % links.length;
@@ -80,7 +79,6 @@ if (viewer?.showModal) {
     photo.src = link.href;
     photo.alt = link.querySelector('img').alt;
     photo.draggable = false;
-    caption.textContent = link.nextElementSibling.textContent;
   }
 
   links.forEach((link, position) => {
