@@ -153,7 +153,8 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
 /* Cover */
 .hero {
   display: grid;
-  grid-template-columns: 36fr 64fr;
+  grid-template-columns: 33fr 67fr;
+  align-content: center;
   align-items: center;
   gap: var(--gap);
   padding-block: clamp(2rem, 4vw, 6rem);
@@ -165,11 +166,7 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
 .feature { position: relative; --side: 36%; }
 .spread { display: grid; grid-template-columns: 1fr var(--side); gap: var(--gap); align-items: center; }
 .spread img { aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; }
-.controls { display: flex; align-items: center; justify-content: space-between; }
-.feature .controls { position: absolute; bottom: 0; right: 0; width: var(--side); flex-wrap: wrap; }
-.counter { font-size: .875rem; display: flex; align-items: center; gap: .85em; font-variant-numeric: tabular-nums; }
-.counter .dash { width: clamp(2rem, 4vw, 5rem); }
-.arrows { display: flex; gap: min(.85rem, 1vw); }
+.arrows { position: absolute; bottom: 0; right: 0; display: flex; gap: min(.85rem, 1vw); }
 .arrows button { display: grid; place-items: center; }
 .arrows button:last-child { justify-items: end; }
 
@@ -179,19 +176,14 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
   .hero-copy .label { font-size: .75rem; letter-spacing: .09em; gap: .6em; }
   .hero-copy .dash { width: 1.5em; }
   .hero h1 { margin-block: .36em; }
-  .counter { gap: .5em; }
   .arrows { gap: 0; }
-  .feature .controls { width: 37%; }
-  .counter .dash { width: 1.4rem; }
   .site-footer { gap: 0 1rem; }
 }
 @media (max-width: 839px) {
   .booking > span:first-child { display: none; }
-  .feature .controls { width: 100%; bottom: auto; top: calc(100% + .3rem); }
   .site-footer { flex-direction: column; align-items: start; }
   .site-footer div { gap: 1.35rem; }
   .site-footer p { order: 1; margin-top: .9rem; }
-  .hero { padding-bottom: 5rem; }
 }
 @media (max-width: 699px) {
   .site-header { position: relative; grid-template-columns: auto 1fr auto; gap: min(5vw, 1.3rem); padding-block: .7rem; }
@@ -221,12 +213,9 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
   .booking { grid-column: 2; grid-row: 1; }
   .booking > span:first-child { display: inline; }
   .mark { font-size: min(2.5rem, 13vw); }
-  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 1.45rem 2.65rem; gap: 2rem; }
-  .feature { grid-row: 1; --side: 36%; }
-  .feature .controls { width: var(--side); inset: auto 0 -9px auto; }
-  .feature .counter .dash { display: none; }
-  .feature .counter span:first-child::after { content: " /"; }
-  .feature .counter { gap: .25em; font-size: min(.8125rem, 3.45vw); }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 1.45rem 2.65rem; gap: 1.125rem; }
+  .feature { grid-row: 1; }
+  .arrows { bottom: -9px; }
   .arrows .arrow { width: 22px; }
   .hero h1 { font-size: min(21vw, 7rem); margin-block: .25em .3em; }
   .hero-copy .label { font-size: .75rem; letter-spacing: .12em; gap: 1em; }
@@ -236,21 +225,13 @@ button { cursor: pointer; min-height: 44px; min-width: 44px; }
   .hero-copy .line { margin-top: .9rem; }
   .site-footer div { gap: 0 1.05rem; }
 }
-@media (max-width: 399px) {
-  .feature .controls { width: calc(var(--side) + 7px); }
-  .feature .counter { font-size: 12px; }
-  .feature .arrows button:first-child { justify-items: end; }
-}
 @media (max-width: 359px) {
   .booking > span:first-child { display: none; }
-  .feature .counter { position: absolute; display: none; }
-  .feature .controls { justify-content: end; }
 }
 
 @media (min-width: 700px) and (max-width: 999px) and (orientation: portrait) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-block: 2rem 3rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2rem 3rem; }
   .feature { grid-row: 1; }
-  .feature .controls { width: var(--side); top: auto; bottom: 0; }
   .hero-copy { display: grid; grid-template-columns: 1fr 1fr; align-items: start; column-gap: 2rem; }
   .hero-copy h1 { grid-row: 2 / 4; font-size: 10.75vw; margin-block: .12em 0; }
   .hero-copy .intro { grid-area: 2 / 2; align-self: end; }

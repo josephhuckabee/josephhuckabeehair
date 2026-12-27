@@ -57,12 +57,11 @@ if (feature) {
   const pairs = [Array.from(spread.children), ...Array.from(feature.querySelectorAll('template'),
     template => Array.from(template.content.children))];
   let index = 0;
-  feature.querySelector('.controls').hidden = false;
+  feature.querySelector('.arrows').hidden = false;
   bindSteps(feature, direction => {
     const focused = pairs[index].indexOf(document.activeElement);
     index = (index + direction + pairs.length) % pairs.length;
     spread.replaceChildren(...pairs[index]);
-    feature.querySelector('.counter span').textContent = String(index + 1).padStart(2, '0');
     if (focused !== -1) pairs[index][focused].focus();
   });
 }
